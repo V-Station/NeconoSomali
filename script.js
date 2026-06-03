@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const elementTop = element.getBoundingClientRect().top;
             
             if (elementTop < triggerBottom) {
-                // 【修正】 element.add('active') から element.classList.add('active') に修正
                 element.classList.add('active');
             }
         });
@@ -36,6 +35,39 @@ document.addEventListener('DOMContentLoaded', () => {
             header.style.padding = '10px 0';
             header.style.backgroundColor = 'rgba(253, 251, 247, 0.9)';
         }
+    });
+
+
+    // ==========================================================================
+    // トップに戻るボタンの表示制御
+    // ==========================================================================
+    const pageTopBtn = document.getElementById('js-pagetop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            pageTopBtn.classList.add('is-show');
+        } else {
+            pageTopBtn.classList.remove('is-show');
+        }
+    });
+
+
+    // ==========================================================================
+    // 大セクションのアコーディオン（スマホサイズのみ有効）
+    // ==========================================================================
+    const sectionToggles = document.querySelectorAll('.js-section-toggle');
+    
+    sectionToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            // 画面幅が768px以下のとき（スマホサイズ）だけ開閉処理を動かす
+            if (window.innerWidth <= 768) {
+                toggle.classList.toggle('is-active');
+                
+                // タイトルの次の要素（.js-section-body）をトグル
+                const body = toggle.nextElementSibling;
+                body.classList.toggle('is-open');
+            }
+        });
     });
 
 });

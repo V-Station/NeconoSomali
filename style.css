@@ -556,7 +556,7 @@ img {
 }
 
 /* ==========================================================================
-   JavaScript連動用アニメーション
+   JavaScript連動用アニメーション & 追加UI設定
    ========================================================================== */
 .fade-in {
     opacity: 0;
@@ -569,16 +569,52 @@ img {
     transform: translateY(0);
 }
 
+/* フロート：トップに戻るボタン */
+.pagetop {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 100;
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-mint);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(111, 89, 83, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.pagetop.is-show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pagetop:hover {
+    background-color: var(--accent-brown);
+    transform: translateY(-3px);
+    color: var(--white);
+}
+
+/* 大セクション共通：アコーディオン用トグル（PC時は通常表示） */
+.accordion-icon {
+    display: none;
+}
+
 /* ==========================================================================
    レスポンシブ（スマートフォン・タブレット対応）
    ========================================================================== */
 @media (max-width: 992px) {
-    /* 【修正】スマホ・タブレット時は高さを固定せず、コンテンツ量に合わせる */
     .hero-section {
         height: auto;
         min-height: auto;
-        padding-top: 100px;   /* ヘッダーの被り防止 */
-        padding-bottom: 60px; /* 下部に余白を確保 */
+        padding-top: 100px;
+        padding-bottom: 60px;
     }
 
     .hero-container {
@@ -596,7 +632,6 @@ img {
         align-items: center;
     }
 
-    /* 【修正】文字のサイズを少し小さくし、重なりを防ぐ */
     .hero-catchphrase {
         font-size: 1.3rem;
         margin-bottom: 25px;
@@ -613,11 +648,11 @@ img {
 
 @media (max-width: 768px) {
     .section {
-        padding: 60px 0;
+        padding: 40px 0; /* セクション自体の余白をスマホ用に縮小 */
     }
     
     .header-nav {
-        display: none; /* スマホ用簡易化のため上部ナビは非表示（必要に応じてハンバーガーメニュー化） */
+        display: none;
     }
     
     .activity-grid {
@@ -638,7 +673,6 @@ img {
         font-size: 2rem;
     }
 
-    /* 【修正】さらに小さい画面（スマホ縦持ち）での文字サイズ調整 */
     .hero-catchphrase {
         font-size: 1.1rem;
         line-height: 1.8;
@@ -646,5 +680,66 @@ img {
 
     .hero-catchphrase span {
         font-size: 1.3rem;
+    }
+
+    /* スマホ時のフロートボタン位置微調整 */
+    .pagetop {
+        right: 16px;
+        bottom: 16px;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+
+    /* -----------------------------------------
+       スマホ限定：大セクションアコーディオン設定
+       ----------------------------------------- */
+    .js-section-toggle {
+        cursor: pointer;
+        position: relative;
+        padding: 10px 40px 10px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .accordion-icon {
+        display: inline-block;
+        position: absolute;
+        right: 15px;
+        font-size: 1.5rem;
+        font-weight: normal;
+        color: var(--accent-mint);
+    }
+
+    .accordion-icon::before {
+        content: '＋';
+    }
+
+    .js-section-toggle.is-active .accordion-icon::before {
+        content: '－';
+    }
+
+    /* デフォルトで中身を非表示にする */
+    .js-section-body {
+        display: none;
+        padding-top: 25px;
+        animation: fadeInShort 0.3s ease forwards;
+    }
+
+    /* クラスが付与されたら表示する */
+    .js-section-body.is-open {
+        display: block;
+    }
+}
+
+@keyframes fadeInShort {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
